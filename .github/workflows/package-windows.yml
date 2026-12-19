@@ -1,0 +1,24 @@
+name: Package Alien Math War (Windows)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  package:
+    # Requires a self-hosted Windows runner with Unreal Engine installed and licensed.
+    runs-on: [self-hosted, Windows, unreal-engine]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Shipping build
+        shell: pwsh
+        run: |
+          if (-not $env:UE_ROOT) { throw "Set UE_ROOT on the runner to the Unreal Engine installation folder." }
+          $uat = Join-Path $env:UE_ROOT "Engine/Build/BatchFiles/RunUAT.bat"
+          & $uat BuildCookRun -project="$PWD/AlienMathWar.uproject" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -archive "-archivedirectory=$PWD/Packaged"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AlienMathWar-Windows
+          path: Packaged/**
+          if-no-files-found: error
+          retention-days: 30
