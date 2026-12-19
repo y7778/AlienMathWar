@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "Third-person dark sci-fi alien math shooter",
+  "Modules": [
+    { "Name": "AlienMathWar", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
